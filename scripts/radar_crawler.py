@@ -124,8 +124,8 @@ def classify_with_llm(article_text):
     # Возвращаем эвристический fallback если ключ не установлен
     return heuristic_fallback(article_text)
 
-  # Пример прямого вызова Gemini REST API
-  endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+  # Пример прямого вызова Gemini REST API (ключ передаётся в заголовке, не в URL)
+  endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
   payload = {
     "contents": [{
       "parts": [{
@@ -142,7 +142,10 @@ def classify_with_llm(article_text):
     req = urllib.request.Request(
       endpoint,
       data=json.dumps(payload).encode('utf-8'),
-      headers={'Content-Type': 'application/json'}
+      headers={
+        'Content-Type': 'application/json',
+        'x-goog-api-key': api_key
+      }
     )
     with urllib.request.urlopen(req, timeout=15) as res:
       result = json.loads(res.read().decode('utf-8'))

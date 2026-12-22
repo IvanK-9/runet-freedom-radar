@@ -3,7 +3,6 @@ import { X, Sparkles, Send, CheckCircle, RotateCcw } from 'lucide-react';
 
 export default function SimulatorModal({ onClose, onAddSimulatedEvent, onResetEvents, customCount }) {
   const [headline, setHeadline] = useState('');
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState(null);
 
   useEffect(() => {
@@ -58,52 +57,44 @@ export default function SimulatorModal({ onClose, onAddSimulatedEvent, onResetEv
   const handleAnalyze = () => {
     if (!headline.trim()) return;
 
-    setIsAnalyzing(true);
-    setAnalysisResult(null);
+    const lower = headline.toLowerCase();
 
-    // Simulate LLM JSON response latency and intelligent heuristic parsing
-    setTimeout(() => {
-      const lower = headline.toLowerCase();
+    // Heuristic classification for instant what-if scenario modeling
+    let cat = 'rkn_action';
+    let impact = 7;
+    let tags = ['ТСПУ', 'Блокировки'];
+    let reasoning = 'Классифицировано как действие регулирующих органов по усилению контроля над сетью.';
 
-      // Heuristics to simulate LLM JSON classification
-      let cat = 'rkn_action';
-      let impact = 7;
-      let tags = ['ТСПУ', 'Блокировки'];
-      let reasoning = 'Классифицировано как действие регулирующих органов по усилению контроля над сетью.';
+    if (lower.includes('zapret') || lower.includes('обход') || lower.includes('vpn') || lower.includes('релиз') || lower.includes('amnezia') || lower.includes('vless')) {
+      cat = 'bypass_success';
+      impact = 8;
+      tags = ['Обход блокировок', 'Криптография', 'Инструменты'];
+      reasoning = 'Событие относится к технологиям противодействия цензуре и расширению доступности сети.';
+    } else if (lower.includes('сбой') || lower.includes('авария') || lower.includes('упал') || lower.includes('коллапс') || lower.includes('факап')) {
+      cat = 'rkn_fail';
+      impact = 8;
+      tags = ['Сбой ТСПУ', 'Инфраструктура', 'Коллатеральный ущерб'];
+      reasoning = 'Событие демонстрирует технологические ограничения и ошибки в работе систем фильтрации.';
+    }
 
-      if (lower.includes('zapret') || lower.includes('обход') || lower.includes('vpn') || lower.includes('релиз') || lower.includes('amnezia') || lower.includes('vless')) {
-        cat = 'bypass_success';
-        impact = 8;
-        tags = ['Обход блокировок', 'Криптография', 'Инструменты'];
-        reasoning = 'Событие относится к технологиям противодействия цензуре и расширению доступности сети.';
-      } else if (lower.includes('сбой') || lower.includes('авария') || lower.includes('упал') || lower.includes('коллапс') || lower.includes('факап')) {
-        cat = 'rkn_fail';
-        impact = 8;
-        tags = ['Сбой ТСПУ', 'Инфраструктура', 'Коллатеральный ущерб'];
-        reasoning = 'Событие демонстрирует технологические ограничения и ошибки в работе систем фильтрации.';
-      }
+    const matchedPreset = presets.find(p => p.title === headline);
+    if (matchedPreset) {
+      cat = matchedPreset.category;
+      impact = matchedPreset.impact;
+      tags = matchedPreset.tech;
+      reasoning = matchedPreset.reasoning;
+    }
 
-      // Check presets match
-      const matchedPreset = presets.find(p => p.title === headline);
-      if (matchedPreset) {
-        cat = matchedPreset.category;
-        impact = matchedPreset.impact;
-        tags = matchedPreset.tech;
-        reasoning = matchedPreset.reasoning;
-      }
-
-      setAnalysisResult({
-        title: headline,
-        category: cat,
-        impact_score: impact,
-        tech: tags,
-        description: reasoning,
-        source_type: 'tech_community',
-        date: new Date().toISOString().split('T')[0],
-        fotn_score: 15
-      });
-      setIsAnalyzing(false);
-    }, 800);
+    setAnalysisResult({
+      title: headline,
+      category: cat,
+      impact_score: impact,
+      tech: tags,
+      description: reasoning,
+      source_type: 'tech_community',
+      date: new Date().toISOString().split('T')[0],
+      fotn_score: 15
+    });
   };
 
   const handleApplyToRadar = () => {
@@ -126,7 +117,7 @@ export default function SimulatorModal({ onClose, onAddSimulatedEvent, onResetEv
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-100">
-                LLM-Симулятор новостей & Моделирование баланса
+                Симулятор сценариев & Моделирование баланса
               </h2>
               <p className="text-xs text-slate-400">
                 Протестируйте, как новое событие или заголовок СМИ изменит показания спидометра
@@ -187,16 +178,10 @@ export default function SimulatorModal({ onClose, onAddSimulatedEvent, onResetEv
               />
               <button
                 onClick={handleAnalyze}
-                disabled={!headline.trim() || isAnalyzing}
+                disabled={!headline.trim()}
                 className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)]"
               >
-                {isAnalyzing ? (
-                  <>Анализ LLM...</>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" /> Классифицировать
-                  </>
-                )}
+                <Send className="w-3.5 h-3.5" /> Рассчитать
               </button>
             </div>
           </div>
@@ -206,7 +191,7 @@ export default function SimulatorModal({ onClose, onAddSimulatedEvent, onResetEv
             <div className="bg-slate-950 border border-cyan-500/30 rounded-xl p-4 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-cyan-400 uppercase font-mono flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4" /> Результат классификации LLM (JSON):
+                  <CheckCircle className="w-4 h-4" /> Предпросмотр сценария:
                 </span>
                 <span className={`px-2.5 py-0.5 rounded text-xs font-mono font-bold ${
                   analysisResult.category === 'rkn_action' ? 'bg-red-500/20 text-red-300' :

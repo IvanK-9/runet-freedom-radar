@@ -30,7 +30,7 @@ export default function Header({
               </span>
             </div>
             <p className="text-xs text-slate-400 font-sans">
-              Два индекса: «Нарратив» vs. «Физика сети» & Freedom on the Net (2016–2026)
+              Два индекса: «Нарратив» vs. «Физика сети» & GNFB (2016–2026)
             </p>
           </div>
         </div>
@@ -45,7 +45,7 @@ export default function Header({
 
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800">
             <span className="w-2 h-2 rounded-full bg-amber-400" />
-            <span className="text-slate-400">FotN ({currentYear}):</span>
+            <span className="text-slate-400">GNFB ({currentYear}):</span>
             <span className="font-bold text-amber-400">{fotnScore}</span>
           </div>
 
@@ -67,8 +67,8 @@ export default function Header({
             className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-500/40 text-cyan-300 hover:text-cyan-200 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(6,182,212,0.15)]"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">LLM-Симулятор</span>
-            <span className="sm:hidden">LLM</span>
+            <span className="hidden sm:inline">Симулятор</span>
+            <span className="sm:hidden">Тест</span>
           </button>
 
           <button

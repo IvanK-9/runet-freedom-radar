@@ -9,7 +9,7 @@ import EventDetailModal from './components/EventDetailModal';
 import SimulatorModal from './components/SimulatorModal';
 import MethodologyModal from './components/MethodologyModal';
 
-import { historicalEvents } from './data/historicalEvents';
+import initialEvents from '../public/data/events.json';
 import { 
   calculateBalanceAtDate, 
   generateTimelineSeries, 
@@ -17,7 +17,7 @@ import {
 } from './utils/calculator';
 
 export default function App() {
-  const [events, setEvents] = useState(historicalEvents);
+  const [events, setEvents] = useState(initialEvents);
   const [customEvents, setCustomEvents] = useState([]);
   const [currentDate, setCurrentDate] = useState('2026-02-15');
   
@@ -41,10 +41,7 @@ export default function App() {
     iNar, 
     iTech, 
     deltaGap, 
-    gapStatus, 
-    pressureWeight, 
-    defenseWeight, 
-    failWeight 
+    gapStatus 
   } = useMemo(() => {
     return calculateBalanceAtDate(events, currentDate);
   }, [events, currentDate]);
@@ -67,7 +64,7 @@ export default function App() {
 
   // Reset to original events
   const handleResetEvents = () => {
-    setEvents(historicalEvents);
+    setEvents(initialEvents);
     setCustomEvents([]);
   };
 
@@ -105,9 +102,6 @@ export default function App() {
             iNar={iNar}
             deltaGap={deltaGap}
             gapStatus={gapStatus}
-            pressureWeight={pressureWeight}
-            defenseWeight={defenseWeight}
-            failWeight={failWeight}
           />
 
           <FotnBadgeCard
@@ -147,7 +141,7 @@ export default function App() {
       <footer className="border-t border-slate-900 bg-slate-950/80 py-6 mt-12 text-xs text-slate-500 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <span className="font-mono text-slate-400 font-semibold">Runet Freedom Radar</span> — Двухконтурная модель: «Нарратив vs. Физика сети» & Freedom on the Net.
+            <span className="font-mono text-slate-400 font-semibold">Runet Freedom Radar</span> — Двухконтурная модель: «Нарратив vs. Физика сети» & GNFB.
           </div>
           <div className="flex items-center gap-4">
             <button 
@@ -161,7 +155,7 @@ export default function App() {
               onClick={() => setIsSimulatorOpen(true)} 
               className="text-slate-400 hover:text-cyan-400 transition-colors"
             >
-              LLM-симулятор
+              Симулятор сценариев
             </button>
           </div>
         </div>
